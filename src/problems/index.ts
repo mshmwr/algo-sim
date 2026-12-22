@@ -56,6 +56,7 @@ import { letterCombinations } from './letterCombinations';
 import { nQueens } from './nQueens';
 import { numIslands, maxAreaIsland, rottingOranges, wallsAndGates, surroundedRegions, pacificAtlantic } from './floodProblems';
 import { cloneGraph, courseSchedule, courseScheduleII, connectedComponents, redundantConnection, graphValidTree, wordLadder } from './graphProblems';
+import { reconstructItinerary, minCostConnect, networkDelay, swimRisingWater, alienDictionary, cheapestFlights } from './advancedGraphs';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -175,6 +176,12 @@ export const PROBLEMS: Problem[] = [
   connectedComponents,
   redundantConnection,
   wordLadder,
+  reconstructItinerary,
+  minCostConnect,
+  networkDelay,
+  swimRisingWater,
+  alienDictionary,
+  cheapestFlights,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);

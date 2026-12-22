@@ -156,7 +156,19 @@ export const CATEGORIES: Category[] = [
       'Connectivity (how many regions, can A reach B) uses BFS/DFS or union-find; "fewest steps" uses BFS, whose level-by-level spread reaches each node first by a shortest path; many simultaneous starts use multi-source BFS; ordering with dependencies (course plans, build order) uses topological sort, which also detects cycles.',
     ),
   },
-  { id: 'advanced-graphs', name: L('進階圖論', 'Advanced Graphs'), total: 6 },
+  {
+    id: 'advanced-graphs',
+    name: L('進階圖論', 'Advanced Graphs'),
+    total: 6,
+    definition: L(
+      '進階圖論處理「邊有權重」或「有特殊限制」的圖：最短路徑（Dijkstra 用最小堆積、Bellman-Ford 一輪一輪放鬆邊）、最小生成樹（Prim、Kruskal）、尤拉路徑（每條邊剛好走一次），以及從資料裡先推出圖、再做拓撲排序。',
+      'Advanced graph problems involve weighted edges or special constraints: shortest paths (Dijkstra with a min-heap, Bellman-Ford relaxing edges round by round), minimum spanning trees (Prim, Kruskal), Eulerian paths (every edge exactly once), and deriving a graph from data before a topological sort.',
+    ),
+    purpose: L(
+      '邊權都是正的最短路徑用 Dijkstra；有負權重或「最多 k 步」的限制用 Bellman-Ford；要用最少的總成本把所有點連起來用最小生成樹；要求每條邊剛好用一次用 Hierholzer。關鍵是先看出題目其實是哪一種圖問題。',
+      'Use Dijkstra for shortest paths with positive weights; Bellman-Ford for negative weights or an "at most k steps" limit; a minimum spanning tree to connect everything at least total cost; Hierholzer when every edge must be used exactly once. The key is recognising which graph problem the story really is.',
+    ),
+  },
   { id: 'dp-1d', name: L('一維動態規劃', '1-D Dynamic Programming'), total: 12 },
   { id: 'dp-2d', name: L('二維動態規劃', '2-D Dynamic Programming'), total: 11 },
   { id: 'greedy', name: L('貪婪', 'Greedy'), total: 8 },

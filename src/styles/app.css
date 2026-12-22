@@ -1607,3 +1607,18 @@ h2 {
   bottom: -4px;
   left: calc(100% + 3px);
 }
+.graph-edges line.dashed {
+  stroke-dasharray: 5 4;
+}
+.graph-edges .elabel {
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: 4px;
+  paint-order: stroke;
+  font: 700 12px ui-monospace, 'SF Mono', Menlo, monospace;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.graph-edges .elabel.e-gone {
+  opacity: 0.3;
+}

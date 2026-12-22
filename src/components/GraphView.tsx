@@ -50,16 +50,26 @@ export function GraphView({ layer }: { layer: GraphLayer }) {
               const dy = q.y - p.y;
               const len = Math.hypot(dx, dy) || 1;
               const k = D / 2 + 2;
+              const x1 = p.x + (dx / len) * k;
+              const y1 = p.y + (dy / len) * k;
+              const x2 = q.x - (dx / len) * (k + (layer.directed ? 2 : 0));
+              const y2 = q.y - (dy / len) * (k + (layer.directed ? 2 : 0));
               return (
+                <g key={i}>
                 <line
-                  key={i}
-                  x1={p.x + (dx / len) * k}
-                  y1={p.y + (dy / len) * k}
-                  x2={q.x - (dx / len) * (k + (layer.directed ? 2 : 0))}
-                  y2={q.y - (dy / len) * (k + (layer.directed ? 2 : 0))}
-                  className={e.mark ? `e-${e.mark}` : ''}
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  className={[e.mark ? `e-${e.mark}` : '', e.dashed ? 'dashed' : ''].filter(Boolean).join(' ')}
                   markerEnd={layer.directed ? `url(#${mid})` : undefined}
                 />
+                {e.label !== undefined && (
+                  <text x={(x1 + x2) / 2 - (dy / len) * 9} y={(y1 + y2) / 2 + (dx / len) * 9} className={`elabel${e.mark ? ` e-${e.mark}` : ''}`}>
+                    {e.label}
+                  </text>
+                )}
+                </g>
               );
             })}
           </svg>

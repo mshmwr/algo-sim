@@ -152,7 +152,7 @@ export interface GraphLayer {
   id: string;
   label: L10n;
   nodes: { id: number; value: string | number }[];
-  edges: { a: number; b: number; mark?: 'good' | 'bad' | 'focus' | 'done' | 'gone' }[];
+  edges: { a: number; b: number; mark?: 'good' | 'bad' | 'focus' | 'done' | 'gone'; label?: string; dashed?: boolean }[];
   directed?: boolean;
   pos?: Record<number, { x: number; y: number }>;
   notes?: Record<number, string>;
