@@ -169,7 +169,19 @@ export const CATEGORIES: Category[] = [
       'Use Dijkstra for shortest paths with positive weights; Bellman-Ford for negative weights or an "at most k steps" limit; a minimum spanning tree to connect everything at least total cost; Hierholzer when every edge must be used exactly once. The key is recognising which graph problem the story really is.',
     ),
   },
-  { id: 'dp-1d', name: L('一維動態規劃', '1-D Dynamic Programming'), total: 12 },
+  {
+    id: 'dp-1d',
+    name: L('一維動態規劃', '1-D Dynamic Programming'),
+    total: 12,
+    definition: L(
+      '動態規劃（DP）把大問題拆成重疊的小問題，每個小問題只算一次、記在表格裡，之後直接查。1-D DP 的狀態只有一個維度，通常是 dp[i] =「只看前 i 個（或以第 i 個結尾）時的答案」，再寫出 dp[i] 怎麼從前面幾格算出來（轉移式）。',
+      'Dynamic programming splits a problem into overlapping subproblems, solves each once, and stores it in a table for reuse. In 1-D DP the state has one dimension, usually dp[i] = "the answer using only the first i items (or ending at item i)", plus a transition saying how dp[i] follows from earlier cells.',
+    ),
+    purpose: L(
+      '題目問「最多／最少／幾種方法／可不可能」，而且每一步的選擇只跟前面幾步有關時用它。直接遞迴會一再重算同樣的子問題（指數級），DP 把它降到多項式時間。寫法：定義 dp 的意思 → 找轉移式 → 設定起始值 → 決定填表順序。',
+      'Use it when a problem asks for a max, min, count of ways, or feasibility, and each choice depends only on a few earlier steps. Plain recursion recomputes the same subproblems (exponential); DP brings it to polynomial time. Recipe: define dp → find the transition → set base cases → pick the fill order.',
+    ),
+  },
   { id: 'dp-2d', name: L('二維動態規劃', '2-D Dynamic Programming'), total: 11 },
   { id: 'greedy', name: L('貪婪', 'Greedy'), total: 8 },
   { id: 'intervals', name: L('區間', 'Intervals'), total: 6 },

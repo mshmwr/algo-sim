@@ -57,6 +57,8 @@ import { nQueens } from './nQueens';
 import { numIslands, maxAreaIsland, rottingOranges, wallsAndGates, surroundedRegions, pacificAtlantic } from './floodProblems';
 import { cloneGraph, courseSchedule, courseScheduleII, connectedComponents, redundantConnection, graphValidTree, wordLadder } from './graphProblems';
 import { reconstructItinerary, minCostConnect, networkDelay, swimRisingWater, alienDictionary, cheapestFlights } from './advancedGraphs';
+import { climbingStairs, minCostStairs, houseRobber, houseRobberII, decodeWays, coinChange, maxProductSubarray, wordBreak, lis, partitionEqual } from './dp1d';
+import { longestPalindrome, palindromicSubstrings } from './palindromes';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -182,6 +184,18 @@ export const PROBLEMS: Problem[] = [
   swimRisingWater,
   alienDictionary,
   cheapestFlights,
+  climbingStairs,
+  minCostStairs,
+  houseRobber,
+  houseRobberII,
+  longestPalindrome,
+  palindromicSubstrings,
+  decodeWays,
+  coinChange,
+  maxProductSubarray,
+  wordBreak,
+  lis,
+  partitionEqual,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);
