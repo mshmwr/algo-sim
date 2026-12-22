@@ -134,6 +134,8 @@ export interface TreeLayer {
   left: Record<number, number | null>;
   right: Record<number, number | null>;
   root: number | null;
+  /** N-ary mode (e.g. a trie): ordered children per node; left / right are then ignored. */
+  kids?: Record<number, number[]>;
   /** Small text under a node (e.g. a computed height). */
   notes?: Record<number, string>;
   pointers?: { name: string; node: number; color?: PointerColor }[];

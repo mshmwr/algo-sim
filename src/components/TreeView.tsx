@@ -31,13 +31,23 @@ export function TreeView({ layer }: { layer: TreeLayer }) {
     maxDepth = Math.max(maxDepth, depth);
     visit(layer.right[id] ?? null, depth + 1);
   };
-  visit(layer.root, 0);
+  if (layer.kids) {
+    // n-ary: leaves left to right, parents centred over their children
+    const place = (id: number, depth: number): number => {
+      maxDepth = Math.max(maxDepth, depth);
+      const cs = layer.kids![id] ?? [];
+      const x = cs.length ? cs.map((c) => place(c, depth + 1)).reduce((a, b, _i, arr) => a + b / arr.length, 0) : k++ * GX + GX / 2;
+      pos.set(id, { x, y: TOP + depth * GY + D / 2 });
+      return x;
+    };
+    if (layer.root !== null) place(layer.root, 0);
+  } else visit(layer.root, 0);
   const width = Math.max(1, k) * GX;
   const height = TOP + maxDepth * GY + D + 22;
   const byId = new Map(layer.nodes.map((n) => [n.id, n]));
   const edges: { x1: number; y1: number; x2: number; y2: number; key: string; ghost: boolean }[] = [];
   for (const [id, p] of pos) {
-    for (const c of [layer.left[id], layer.right[id]]) {
+    for (const c of layer.kids ? (layer.kids[id] ?? []) : [layer.left[id], layer.right[id]]) {
       if (c === null || c === undefined) continue;
       const q = pos.get(c);
       if (q) edges.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, key: `${id}-${c}`, ghost: !!byId.get(c)?.ghost });

@@ -104,7 +104,19 @@ export const CATEGORIES: Category[] = [
       'Most tree problems do the same thing at every node and pass results up or down: use post-order when a node needs its subtrees\' answers (height, diameter, path sums), pre-order to carry information down (running max, bounds), BFS to work level by level, and a BST\'s in-order visits values in sorted order.',
     ),
   },
-  { id: 'tries', name: L('字典樹', 'Tries'), total: 3 },
+  {
+    id: 'tries',
+    name: L('字典樹', 'Tries'),
+    total: 3,
+    definition: L(
+      'Trie（字典樹、前綴樹）是一棵專門存字串的樹：每條邊代表一個字母，從根往下走的路徑就拼出一個字串，有共同前綴的單字會共用同一段路徑。節點上會標記「這裡是不是一個完整單字的結尾」。',
+      'A trie (prefix tree) stores strings as a tree: each edge is a letter, a path from the root spells a string, and words with a common prefix share that part of the path. Nodes mark whether a complete word ends there.',
+    ),
+    purpose: L(
+      '適合「前綴」相關的問題：查某個前綴是否存在、自動完成、在字母方格或長字串裡同時找很多個單字。查詢時間只和字串長度有關，和存了多少單字無關；還能在路徑已經不是任何單字的前綴時提早停止。',
+      'Built for prefix questions: does a prefix exist, autocomplete, finding many words at once in a grid or long text. Lookups depend only on the string length, not on how many words are stored, and a search can stop early once the path is no longer any word\'s prefix.',
+    ),
+  },
   { id: 'heap', name: L('堆積 / 優先佇列', 'Heap / Priority Queue'), total: 7 },
   { id: 'backtracking', name: L('回溯', 'Backtracking'), total: 9 },
   { id: 'graphs', name: L('圖', 'Graphs'), total: 13 },

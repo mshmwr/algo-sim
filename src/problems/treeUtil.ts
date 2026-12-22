@@ -152,6 +152,7 @@ export function treeLayer(
     left: t.left,
     right: t.right,
     root: t.root,
+    kids: opts.kids,
     notes: opts.notes,
     pointers: opts.pointers,
     marks: opts.marks,

@@ -35,6 +35,9 @@ import { kthSmallestBST } from './kthSmallestBST';
 import { buildTree } from './buildTree';
 import { maxPathSum } from './maxPathSum';
 import { serializeTree } from './serializeTree';
+import { implementTrie } from './implementTrie';
+import { addSearchWords } from './addSearchWords';
+import { wordSearchII } from './wordSearchII';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -122,6 +125,9 @@ export const PROBLEMS: Problem[] = [
   buildTree,
   maxPathSum,
   serializeTree,
+  implementTrie,
+  addSearchWords,
+  wordSearchII,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);
