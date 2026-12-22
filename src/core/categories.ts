@@ -130,7 +130,19 @@ export const CATEGORIES: Category[] = [
       'Use it whenever you repeatedly need the current smallest or largest: top-k (keep a size-k heap), merging sorted streams, scheduling (always take the most urgent job), and a running median (two heaps, one per half). Far cheaper than re-sorting each time.',
     ),
   },
-  { id: 'backtracking', name: L('回溯', 'Backtracking'), total: 9 },
+  {
+    id: 'backtracking',
+    name: L('回溯', 'Backtracking'),
+    total: 9,
+    definition: L(
+      '回溯是在「決策樹」上做 DFS：每一層做一個選擇（選哪個數字、放哪一格），往下走到底；走到底或走不下去時，撤銷最後一個選擇（退回），改試下一個。這樣能有系統地列出所有可能。',
+      'Backtracking is DFS over a decision tree: each level makes one choice (which number, which square) and goes deeper; at a dead end or a finished answer, undo the last choice (back up) and try the next. It systematically enumerates every possibility.',
+    ),
+    purpose: L(
+      '題目要「列出所有」子集、排列、組合、切法、放法時用它。重點是兩件事：避免重複（排序後跳過同一層相同的值、只往後挑）和剪枝（一發現這條路不可能成功就不要再往下走），能把指數級的搜尋縮小很多。',
+      'Use it when asked to list all subsets, permutations, combinations, partitions or placements. Two keys: avoid duplicates (sort and skip equal values within a level, only pick later items) and prune (stop as soon as a path cannot succeed), which shrinks an exponential search dramatically.',
+    ),
+  },
   { id: 'graphs', name: L('圖', 'Graphs'), total: 13 },
   { id: 'advanced-graphs', name: L('進階圖論', 'Advanced Graphs'), total: 6 },
   { id: 'dp-1d', name: L('一維動態規劃', '1-D Dynamic Programming'), total: 12 },

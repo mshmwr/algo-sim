@@ -45,6 +45,15 @@ import { kthLargestArray } from './kthLargestArray';
 import { taskScheduler } from './taskScheduler';
 import { designTwitter } from './designTwitter';
 import { medianStream } from './medianStream';
+import { subsets } from './subsets';
+import { combinationSum } from './combinationSum';
+import { combinationSumII } from './combinationSumII';
+import { permutations } from './permutations';
+import { subsetsII } from './subsetsII';
+import { wordSearch } from './wordSearch';
+import { palindromePartitioning } from './palindromePartitioning';
+import { letterCombinations } from './letterCombinations';
+import { nQueens } from './nQueens';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -142,6 +151,15 @@ export const PROBLEMS: Problem[] = [
   taskScheduler,
   designTwitter,
   medianStream,
+  subsets,
+  combinationSum,
+  combinationSumII,
+  permutations,
+  subsetsII,
+  wordSearch,
+  palindromePartitioning,
+  letterCombinations,
+  nQueens,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);
