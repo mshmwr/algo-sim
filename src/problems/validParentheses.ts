@@ -149,6 +149,7 @@ export const validParentheses: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['pop', 'false'],
     instructions: L(
       '由左往右處理：左括號拖進 stack；右括號拖到 stack 頂端那塊上面配對。配不起來就拖進 ✗。全部處理完，點 ✓ 或 ✗。',
       'Go left to right: drag opening brackets into the stack; drag a closing bracket onto the top of the stack to pair it. If it cannot pair, drag it into ✗. When the string is done, tap ✓ or ✗.',

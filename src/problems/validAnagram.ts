@@ -112,6 +112,7 @@ export const validAnagram: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['false', 'true'],
     instructions: L('長度不同就直接點 ✗。否則把 s 的字母依序拖到 ➕，再把 t 的字母依序拖到 ➖ 抵銷；抵銷不了就拖進 ✗。全部抵銷完點 ✓。', "If the lengths differ, tap ✗. Otherwise drag s's letters to ➕ in order, then t's letters to ➖ to cancel; if one can't be cancelled, drag it into ✗. When all cancel, tap ✓."),
     tapZones: ['yes', 'no'],
     moves(st) {

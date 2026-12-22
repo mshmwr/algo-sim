@@ -91,6 +91,7 @@ export const sameTree: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['false', 'true'],
     instructions: L('照前序順序比較亮起來的那一對：相同就把 p 的節點拖到 q 對應的節點上；不同（或一邊是空的）就把有的那個節點拖到 ✗。全部相同點 ✓。', 'Compare the highlighted pair in pre-order: if they match, drag p\'s node onto q\'s; if they differ (or one side is empty), drag the existing node to ✗. If all match, tap ✓.'),
     tapZones: ['yes'],
     moves(st) {

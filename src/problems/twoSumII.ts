@@ -136,6 +136,7 @@ export const twoSumII: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['found'],
     instructions: L(
       '只看最左和最右兩個數。和不等於 target 時，把「不可能是答案」的那個數拖進 🗑️；和剛好等於 target，就把一個拖到另一個上面配對。',
       "Look only at the leftmost and rightmost numbers. If their sum isn't target, drag the one that can't be in the answer into 🗑️. If it equals target, drag one onto the other to pair them.",

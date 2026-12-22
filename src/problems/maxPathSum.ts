@@ -73,6 +73,7 @@ export const maxPathSum: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['up'],
     instructions: L('照後序順序處理亮起來的節點：把 g 比較大、而且 > 0 的那個子節點拖到它身上；兩個子節點的 g 都 ≤ 0，就把它自己拖到 🙅。系統會順便用「自己 + 左 + 右」更新 best。', 'In post-order, for the highlighted node: drag the child with the larger positive g onto it; if both children have g ≤ 0, drag the node itself to 🙅. best updates with node + left + right.'),
     moves(st) {
       const p = st.order[st.k];

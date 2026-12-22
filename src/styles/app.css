@@ -1571,3 +1571,34 @@ h2 {
 .tnode {
   transition: left 0.35s ease, top 0.35s ease, background 0.25s;
 }
+.graph-edges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--muted);
+  overflow: visible;
+}
+.graph-edges line {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.graph-edges line.e-good {
+  stroke: var(--good);
+  color: var(--good);
+  stroke-width: 3;
+}
+.graph-edges line.e-bad {
+  stroke: var(--bad);
+  stroke-width: 3;
+}
+.graph-edges line.e-focus {
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+.graph-edges line.e-done {
+  opacity: 0.45;
+}
+.graph-edges line.e-gone {
+  opacity: 0.15;
+  stroke-dasharray: 4 4;
+}

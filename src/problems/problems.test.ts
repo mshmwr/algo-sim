@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildTrace, dragIds, hintsFor, judge, judgeMove, MAX_STEPS } from '../core/engine';
+import { baseAction, buildTrace, dragIds, hintsFor, judge, judgeMove, MAX_STEPS } from '../core/engine';
 import { CATEGORIES } from '../core/categories';
 import { PROBLEMS } from './index';
 import { TAP } from '../core/types';
@@ -38,7 +38,7 @@ describe.each(PROBLEMS.map((p) => [p.id, p] as const))('%s', (_id, p) => {
         const ids = p.options(s).map((o) => o.id);
         const ok = p.correct(s);
         expect(ok.length).toBeGreaterThan(0);
-        for (const a of ok) expect(ids).toContain(a);
+        for (const a of ok) expect(ids).toContain(baseAction(a));
         for (const a of ids) {
           const j = judge(p, s, a);
           expect(j.message.zh.length).toBeGreaterThan(0);
@@ -91,6 +91,9 @@ describe.each(PROBLEMS.filter((p) => p.drag).map((p) => [p.id, p] as const))('%s
           expect(drags).toContain(m.from);
           expect(drops).toContain(m.to);
           if (m.from === TAP) expect(p.drag!.tapZones).toContain(m.to);
+          // different tiles mapping to one action would apply the same effect whichever was dragged
+          const twins = moves.filter((o) => o.action === m.action && o.from !== m.from);
+          if (twins.length) expect(m.same || p.drag!.interchangeable?.includes(baseAction(m.action)), `${m.action}: ${m.from} vs ${twins[0].from}`).toBe(true);
         }
         for (const from of drags)
           for (const to of drops) {

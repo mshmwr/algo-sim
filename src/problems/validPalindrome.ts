@@ -153,6 +153,7 @@ export const validPalindrome: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['shrink', 'false', 'true'],
     instructions: L(
       '處理最外側的兩個字元：空白和標點拖進 🗑️；兩個字母相同就把一個拖到另一個上面配對；不同就拖進 ✗。全部配對完，點 ✓。',
       'Work on the two outermost characters: drag spaces and punctuation into 🗑️; if the two letters match, drag one onto the other to pair them; if not, drag one into ✗. When everything is paired, tap ✓.',

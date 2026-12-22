@@ -65,6 +65,7 @@ export const balancedTree: Problem<I, S> = {
       ],
     }),
   drag: {
+    interchangeable: ['up'],
     instructions: L('照後序順序檢查亮起來的節點：左右 h 差 ≤ 1，就把 h 較大的子節點拖到它身上；差 > 1，把它拖到 ✗。全部檢查完點 ✓。', 'Check the highlighted node in post-order: if its children\'s h differ by at most 1, drag the taller child onto it; if more, drag the node to ✗. When all are checked, tap ✓.'),
     tapZones: ['yes'],
     moves(st) {

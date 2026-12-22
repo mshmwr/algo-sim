@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { hintsFor, judge, judgeMove } from '../core/engine';
+import { baseAction, hintsFor, judge, judgeMove } from '../core/engine';
 import { L, TAP, type L10n, type Problem } from '../core/types';
 import { ui, useLang } from '../i18n';
 import { CodePanel } from './CodePanel';
@@ -52,7 +52,7 @@ export function PracticeMode({ problem, input, onSolved, onRandom, onWatch }: Pr
       setState(next);
       setSteps((s) => s + 1);
       setHintLevel(0);
-      if (action) setLine(problem.lineOf[action] ?? null);
+      if (action) setLine(problem.lineOf[baseAction(action)] ?? null);
       setLog((l) => [...l, entry]);
     } else {
       setMistakes((m) => m + 1);

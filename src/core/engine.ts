@@ -24,7 +24,7 @@ export function buildTrace<I, S>(p: Problem<I, S>, input: I): TraceStep<S>[] {
     const action = p.correct(state)[0];
     const note = p.explain(state, action);
     state = p.apply(state, action);
-    trace.push({ state, note, action, line: p.lineOf[action] ?? 1 });
+    trace.push({ state, note, action, line: p.lineOf[baseAction(action)] ?? 1 });
   }
   return trace;
 }
@@ -34,6 +34,9 @@ export interface Judgement<S> {
   next: S;
   message: L10n;
 }
+
+/** Action ids may carry a target as `name@detail`; options and code lines are keyed by the name. */
+export const baseAction = (a: string) => a.split('@')[0];
 
 /** Judge one learner action in practice mode. Wrong actions do not change the state. */
 export function judge<I, S>(p: Problem<I, S>, state: S, action: string): Judgement<S> {
@@ -53,7 +56,7 @@ export function judge<I, S>(p: Problem<I, S>, state: S, action: string): Judgeme
 /** Hints for the current state, ending with a reveal of the correct action. */
 export function hintsFor<I, S>(p: Problem<I, S>, state: S): L10n[] {
   const reveal = p.correct(state)[0];
-  const opt = p.options(state).find((o) => o.id === reveal);
+  const opt = p.options(state).find((o) => o.id === baseAction(reveal));
   const label = opt?.label ?? L(reveal, reveal);
   return [...p.hints(state), L(`正確操作：「${label.zh}」`, `Correct move: "${label.en}"`)];
 }
@@ -94,7 +97,7 @@ export function dragIds(layers: Layer[]): { drags: string[]; drops: string[] } {
       if (l.itemDropPrefix) l.items.forEach((_, i) => drops.push(`${l.itemDropPrefix}:${i}`));
     } else if (l.kind === 'set') {
       if (l.dropId) drops.push(l.dropId);
-    } else if (l.kind === 'tree') {
+    } else if (l.kind === 'tree' || l.kind === 'graph') {
       for (const n of l.nodes) {
         if (l.dragPrefix && l.dragMask?.[n.id] !== false) drags.push(`${l.dragPrefix}:${n.id}`);
         if (l.dropPrefix && l.dropMask?.[n.id] !== false) drops.push(`${l.dropPrefix}:${n.id}`);

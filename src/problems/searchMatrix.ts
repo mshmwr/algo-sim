@@ -150,6 +150,7 @@ export const searchMatrix: Problem<I, S> = {
     return layers;
   },
   drag: {
+    interchangeable: ['goLeft', 'goRight'],
     instructions: L(
       '把矩陣當成一條攤平的陣列：比較 M 的值和 target，抓住不可能的那一半裡任一格拖進對應的 🗑️。M 就是 target 就拖到 🎯；範圍空了點 ✗。',
       "Treat the matrix as one flat array: compare M with target and drag any cell of the impossible half into its 🗑️. If M is target, drag it to 🎯; if the range is empty, tap ✗.",

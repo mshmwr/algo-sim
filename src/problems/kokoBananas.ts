@@ -133,6 +133,7 @@ export const kokoBananas: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['slower', 'faster'],
     instructions: L(
       '用中間的速度 M 算總時數：吃得完就記下 M，抓「M 和更快」那一段任一格拖到右邊的 🗑️；吃不完就抓「M 和更慢」那段拖到左邊的 🗑️。範圍空了點 🏁。',
       'Total the hours at the middle speed M. If it finishes, record M and drag any cell of "M and faster" to the right 🗑️; if not, drag any cell of "M and slower" to the left 🗑️. When the range is empty, tap 🏁.',

@@ -182,6 +182,7 @@ export const timeMap: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['goLeft', 'goRight'],
     instructions: L(
       'set：把操作方塊拖到「加到清單尾端」。get：在清單上二分搜尋「時間 ≤ t 的最後一筆」，把不可能的那一半拖進對應的 🗑️；範圍空了點 📤 回傳。',
       'set: drag the op tile to "Append". get: binary-search the list for the last record with time ≤ t, dragging the impossible half into its 🗑️; when the range is empty, tap 📤.',

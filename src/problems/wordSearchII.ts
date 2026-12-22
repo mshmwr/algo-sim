@@ -91,7 +91,7 @@ export const wordSearchII: Problem<I, S> = {
     { id: 'extend', label: L('走到相鄰的格子', 'Step to a neighbour') },
     { id: 'back', label: L('退回上一格', 'Back up one cell') },
   ],
-  correct: (st) => [!st.stack.length ? 'begin' : options(st).length ? 'extend' : 'back'],
+  correct: (st) => (!st.stack.length ? ['begin'] : options(st).length ? options(st).map(([r, c]) => `extend@${r},${c}`) : ['back']),
   apply(st, a) {
     const C = st.board[0].length;
     if (a === 'begin') return push(st, Math.floor(st.start / C), st.start % C);
@@ -102,7 +102,7 @@ export const wordSearchII: Problem<I, S> = {
       const parent = rest[rest.length - 1];
       return { ...st, stack: [...rest.slice(0, -1), { ...parent, tried: [...parent.tried, key(top.r, top.c)] }] };
     }
-    const [r, c] = options(st)[0];
+    const [r, c] = a.slice('extend@'.length).split(',').map(Number);
     return push(st, r, c);
   },
   explain(st, a) {
@@ -113,7 +113,8 @@ export const wordSearchII: Problem<I, S> = {
       return L(`從 (${r}, ${c}) 的 '${st.board[r][c]}' 開始，因為有單字以 '${st.board[r][c]}' 開頭。`, `Start at (${r}, ${c}) '${st.board[r][c]}', since some word begins with it.`);
     }
     if (a === 'back') return L(`"${pathWord(st)}" 往任何相鄰格子都接不成單字的前綴了，退回上一格。`, `"${pathWord(st)}" can't extend into any word's prefix; back up.`);
-    return L('下一格的字母是 Trie 裡的子節點，路徑仍然是某個單字的前綴，走過去。', "The neighbour's letter is a child in the trie, so the path is still a word prefix: step there.");
+    const [r, c] = a.slice('extend@'.length).split(',').map(Number);
+    return L(`(${r}, ${c}) 的 '${st.board[r][c]}' 是 Trie 裡的子節點，"${pathWord(st)}${st.board[r][c]}" 仍然是某個單字的前綴，走過去。`, `'${st.board[r][c]}' at (${r}, ${c}) is a child in the trie, so "${pathWord(st)}${st.board[r][c]}" is still a word prefix: step there.`);
   },
   whyWrong: () => null,
   hints: (st) =>
@@ -155,7 +156,7 @@ export const wordSearchII: Problem<I, S> = {
       const C = st.board[0].length;
       if (!st.stack.length) return [{ action: 'begin', from: `r${Math.floor(st.start / C)}:${st.start % C}`, to: 'path' }];
       const opts = options(st);
-      if (opts.length) return opts.map(([r, c]): DragMove => ({ action: 'extend', from: `r${r}:${c}`, to: 'path' }));
+      if (opts.length) return opts.map(([r, c]): DragMove => ({ action: `extend@${r},${c}`, from: `r${r}:${c}`, to: 'path' }));
       return [{ action: 'back', from: `p:${st.stack.length - 1}`, to: 'trash' }];
     },
     whyWrong(st, from, to) {

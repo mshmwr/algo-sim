@@ -146,18 +146,40 @@ export interface TreeLayer {
   dropMask?: Record<number, boolean>;
 }
 
-export type Layer = ArrayLayer | StackLayer | SetLayer | VarsLayer | ZonesLayer | ListLayer | TreeLayer;
+/** A general graph. Nodes sit on a circle unless `pos` gives unit coordinates (0–1). */
+export interface GraphLayer {
+  kind: 'graph';
+  id: string;
+  label: L10n;
+  nodes: { id: number; value: string | number }[];
+  edges: { a: number; b: number; mark?: 'good' | 'bad' | 'focus' | 'done' | 'gone' }[];
+  directed?: boolean;
+  pos?: Record<number, { x: number; y: number }>;
+  notes?: Record<number, string>;
+  marks?: Record<number, CellMark>;
+  dragPrefix?: string;
+  dragMask?: Record<number, boolean>;
+  dropPrefix?: string;
+  dropMask?: Record<number, boolean>;
+}
+
+export type Layer = ArrayLayer | StackLayer | SetLayer | VarsLayer | ZonesLayer | ListLayer | TreeLayer | GraphLayer;
 
 // ---------- Problem definition ----------
 
 /** A correct drag & drop move: dragging `from` onto `to` performs `action`. */
 export interface DragMove {
+  /** Action id; `name@detail` carries the chosen target (e.g. which cell) through to apply(). */
   action: string;
   from: string;
   to: string;
+  /** Set when several tiles map to the same action and are genuinely interchangeable. */
+  same?: boolean;
 }
 
 export interface DragSpec<S> {
+  /** Actions where several different tiles are equally correct and have the same effect (e.g. either pointer of a pair). */
+  interchangeable?: string[];
   /** One-line rule reminder shown above the stage. */
   instructions: L10n;
   /** The moves that count as correct in this state (each maps to a correct action). */

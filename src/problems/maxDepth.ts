@@ -42,6 +42,7 @@ export const maxDepth: Problem<I, HState> = {
   hints: (st) => [L('後序：比較這個節點兩個子樹的深度，較深的那個拖到它身上。', "Post-order: compare this node's two subtree depths and drag the deeper child onto it."), L(`左 ${hl(st)}、右 ${hr(st)}。`, `left ${hl(st)}, right ${hr(st)}.`)],
   scene: (st) => heightScene(st, L('二元樹（h = 這個子樹的深度）', 'binary tree (h = depth of that subtree)')),
   drag: {
+    interchangeable: ['up'],
     instructions: L('照後序順序（亮起來的節點）：把它兩個子節點中 h 比較大的那個，拖到它身上，它的 h 就是那個 + 1。葉子已經是 h=1。', "In post-order (the highlighted node): drag whichever child has the larger h onto it; its h becomes that + 1. Leaves start at h=1."),
     moves: (st) => pickMoves(st, 'up'),
     whyWrong: pickWhyWrong,

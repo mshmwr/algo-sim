@@ -152,6 +152,7 @@ export const threeSum: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['record'],
     instructions: L(
       '算 pivot + 左端 + 右端：太小就把左端丟進 🗑️，太大就丟右端；等於 0 就把左端拖到右端上面配對記錄。L 和 R 相遇後，把 pivot 丟進 🗑️，換下一個。',
       'Add pivot + left end + right end: too small, drag the left end into 🗑️; too big, the right end; exactly 0, drag the left end onto the right end to record it. When L and R meet, drag the pivot into 🗑️ to move on.',

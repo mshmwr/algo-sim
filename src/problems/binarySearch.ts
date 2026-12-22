@@ -140,6 +140,7 @@ export const binarySearch: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['goLeft', 'goRight'],
     instructions: L(
       '比較中間的 nums[M] 和 target：不可能有答案的那一半，抓住其中任一格拖到對應的 🗑️，整段一起丟掉。nums[M] 就是 target 時，把 M 拖到 🎯。範圍空了就點 ✗。',
       "Compare the middle nums[M] with target. Grab any cell of the half that can't hold the answer and drag it to the matching 🗑️ to discard that whole half. If nums[M] is target, drag M to 🎯. If the range is empty, tap ✗.",

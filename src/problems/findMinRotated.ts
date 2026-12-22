@@ -132,6 +132,7 @@ export const findMinRotated: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['goLeft', 'goRight', 'return'],
     instructions: L(
       '比較 nums[M] 和 nums[R]，判斷最小值在哪一邊，把另一邊抓起來拖進對應的 🗑️。注意：往左縮時 M 要保留，因為它可能就是最小值。只剩一格時，把它拖到 🎯（或直接點 🎯）。',
       'Compare nums[M] with nums[R] to see which side holds the minimum, then drag the other side into the matching 🗑️. Note: when shrinking left, keep M, since it may be the minimum. When one cell is left, drag it to 🎯 (or tap 🎯).',

@@ -154,6 +154,7 @@ export const searchRotated: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['goLeft', 'goRight'],
     instructions: L(
       '先看哪一半是排好序的，再判斷 target 在不在那半的範圍裡，把不可能的那一半抓起來拖進對應的 🗑️。M 就是 target 就拖到 🎯；範圍空了點 ✗。',
       "Find the sorted half, check whether target lies in its range, and drag the impossible half into its 🗑️. If M is target, drag it to 🎯; if the range is empty, tap ✗.",

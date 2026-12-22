@@ -181,6 +181,7 @@ export const evalRPN: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['return'],
     instructions: L(
       '數字拖進 stack。遇到運算子時，把 stack 頂端依序拖進算式的空格，系統會算好放回去。全部處理完，把最後的數拖到 ✓（或直接點 ✓）。',
       'Drag numbers into the stack. For an operator, drag the stack top into the formula slots one at a time; the result is pushed back for you. At the end, drag the last number to ✓ (or tap ✓).',

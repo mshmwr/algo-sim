@@ -42,6 +42,7 @@ export const diameterTree: Problem<I, HState> = {
     { kind: 'vars', id: 'v', vars: [{ name: 'diameter', value: st.best, highlight: true }] },
   ],
   drag: {
+    interchangeable: ['up'],
     instructions: L('照後序順序：把亮起來那個節點的子節點中 h 比較大的，拖到它身上。系統會同時用「左 h + 右 h」更新直徑。', 'In post-order: drag the highlighted node\'s child with the larger h onto it. The diameter updates with left h + right h.'),
     moves: (st) => pickMoves(st, 'up'),
     whyWrong: pickWhyWrong,

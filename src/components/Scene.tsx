@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import type { ArrayLayer, Layer, ListLayer, SetLayer, StackLayer, TreeLayer, VarsLayer, ZonesLayer } from '../core/types';
+import type { ArrayLayer, Layer, ListLayer, SetLayer, StackLayer, TreeLayer, GraphLayer, VarsLayer, ZonesLayer } from '../core/types';
 import { ui, useLang } from '../i18n';
 import { useDraggable, useDroppable } from './drag';
 import { ListView } from './ListView';
 import { TreeView } from './TreeView';
+import { GraphView } from './GraphView';
 
 const cellSize = (n: number) => (n > 18 ? 28 : n > 13 ? 34 : 44);
 
@@ -205,12 +206,12 @@ function ZonesView({ layer }: { layer: ZonesLayer }) {
 }
 
 export function Scene({ layers }: { layers: Layer[] }) {
-  const main = layers.filter((l): l is ArrayLayer | ListLayer | TreeLayer => l.kind === 'array' || l.kind === 'list' || l.kind === 'tree');
+  const main = layers.filter((l): l is ArrayLayer | ListLayer | TreeLayer | GraphLayer => l.kind === 'array' || l.kind === 'list' || l.kind === 'tree' || l.kind === 'graph');
   const zones = layers.filter((l): l is ZonesLayer => l.kind === 'zones');
-  const side = layers.filter((l) => l.kind !== 'array' && l.kind !== 'list' && l.kind !== 'tree' && l.kind !== 'zones');
+  const side = layers.filter((l) => l.kind !== 'array' && l.kind !== 'list' && l.kind !== 'tree' && l.kind !== 'graph' && l.kind !== 'zones');
   return (
     <div className="scene">
-      {main.map((l) => (l.kind === 'list' ? <ListView key={l.id} layer={l} /> : l.kind === 'tree' ? <TreeView key={l.id} layer={l} /> : <ArrayView key={l.id} layer={l} />))}
+      {main.map((l) => (l.kind === 'list' ? <ListView key={l.id} layer={l} /> : l.kind === 'tree' ? <TreeView key={l.id} layer={l} /> : l.kind === 'graph' ? <GraphView key={l.id} layer={l} /> : <ArrayView key={l.id} layer={l} />))}
       {side.length > 0 && (
         <div className="scene-side">
           {side.map((l) =>

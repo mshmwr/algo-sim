@@ -133,6 +133,7 @@ export const medianStream: Problem<I, S> = {
     ];
   },
   drag: {
+    interchangeable: ['median'],
     instructions: L('addNum：先把數字拖到 small；如果 small 的根比 large 的根大，或某邊多了 2 個以上，就把那邊的根拖到另一邊。findMedian：把比較多的那個堆積的根拖到 📏（一樣多就拖任一個根）。', "addNum: drag the number into small; if small's root exceeds large's root, or one side has 2+ extra, drag that side's root to the other. findMedian: drag the root of the bigger heap to 📏 (either root if equal)."),
     moves(st) {
       const [a] = medianStream.correct(st);

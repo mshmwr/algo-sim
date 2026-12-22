@@ -34,6 +34,11 @@ function correct(st: S): string {
   if (st.stack.length === st.word.length) return 'finish';
   return options(st).length ? 'extend' : 'back';
 }
+/** Correct action ids; each extend carries its target cell. */
+const corrects = (st: S): string[] => {
+  const a = correct(st);
+  return a === 'extend' ? options(st).map(([r, c]) => `extend@${r},${c}`) : [a];
+};
 
 export const wordSearch: Problem<I, S> = {
   id: 'word-search',
@@ -79,7 +84,7 @@ export const wordSearch: Problem<I, S> = {
     { id: 'back', label: L('退回上一格', 'Back up') },
     { id: 'finish', label: L('得出結果', 'Conclude') },
   ],
-  correct: (st) => [correct(st)],
+  correct: corrects,
   apply(st, a) {
     if (a === 'finish') return { ...st, done: true, found: st.stack.length === st.word.length };
     if (a === 'begin') return { ...st, stack: [{ r: Math.floor(st.start / C(st)), c: st.start % C(st), tried: [] }] };
@@ -90,7 +95,7 @@ export const wordSearch: Problem<I, S> = {
       const p = rest[rest.length - 1];
       return { ...st, stack: [...rest.slice(0, -1), { ...p, tried: [...p.tried, key(top.r, top.c)] }] };
     }
-    const [r, c] = options(st)[0];
+    const [r, c] = a.slice('extend@'.length).split(',').map(Number);
     return { ...st, stack: [...st.stack, { r, c, tried: [] }] };
   },
   explain(st, a) {
@@ -101,7 +106,8 @@ export const wordSearch: Problem<I, S> = {
       return L(`(${r}, ${c}) 是 '${st.word[0]}'，從這裡開始。`, `(${r}, ${c}) is '${st.word[0]}': start here.`);
     }
     if (a === 'back') return L(`"${matched(st)}" 之後沒有相鄰的 '${st.word[st.stack.length]}' 可以走，退回。`, `No unused neighbour '${st.word[st.stack.length]}' after "${matched(st)}": back up.`);
-    return L(`相鄰格子是下一個字母 '${st.word[st.stack.length]}'，走過去。`, `A neighbour is the next letter '${st.word[st.stack.length]}': step there.`);
+    const [r, c] = a.slice('extend@'.length).split(',').map(Number);
+    return L(`(${r}, ${c}) 是下一個字母 '${st.word[st.stack.length]}'，走過去。`, `(${r}, ${c}) is the next letter '${st.word[st.stack.length]}': step there.`);
   },
   whyWrong(st) {
     const want = correct(st);
@@ -146,7 +152,7 @@ export const wordSearch: Problem<I, S> = {
       if (a === 'finish') return [{ action: a, from: TAP, to: 'end' }];
       if (a === 'begin') return [{ action: a, from: `r${Math.floor(st.start / C(st))}:${st.start % C(st)}`, to: 'path' }];
       if (a === 'back') return [{ action: a, from: `p:${st.stack.length - 1}`, to: 'trash' }];
-      return options(st).map(([r, c]): DragMove => ({ action: a, from: `r${r}:${c}`, to: 'path' }));
+      return options(st).map(([r, c]): DragMove => ({ action: `extend@${r},${c}`, from: `r${r}:${c}`, to: 'path' }));
     },
     whyWrong(st, from, to) {
       const want = correct(st);
