@@ -20,6 +20,21 @@ import { findDuplicate } from './findDuplicate';
 import { lruCache } from './lruCache';
 import { mergeKLists } from './mergeKLists';
 import { reverseKGroup } from './reverseKGroup';
+import { invertTree } from './invertTree';
+import { maxDepth } from './maxDepth';
+import { diameterTree } from './diameterTree';
+import { balancedTree } from './balancedTree';
+import { sameTree } from './sameTree';
+import { subtreeOfAnother } from './subtreeOfAnother';
+import { lcaBST } from './lcaBST';
+import { levelOrder } from './levelOrder';
+import { rightSideView } from './rightSideView';
+import { goodNodes } from './goodNodes';
+import { validateBST } from './validateBST';
+import { kthSmallestBST } from './kthSmallestBST';
+import { buildTree } from './buildTree';
+import { maxPathSum } from './maxPathSum';
+import { serializeTree } from './serializeTree';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -92,6 +107,21 @@ export const PROBLEMS: Problem[] = [
   lruCache,
   mergeKLists,
   reverseKGroup,
+  invertTree,
+  maxDepth,
+  diameterTree,
+  balancedTree,
+  sameTree,
+  subtreeOfAnother,
+  lcaBST,
+  levelOrder,
+  rightSideView,
+  goodNodes,
+  validateBST,
+  kthSmallestBST,
+  buildTree,
+  maxPathSum,
+  serializeTree,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);

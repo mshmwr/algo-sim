@@ -1494,3 +1494,80 @@ h2 {
   font-size: 11px;
   color: var(--muted);
 }
+
+/* ---------- binary tree ---------- */
+.tree-scroll {
+  overflow-x: auto;
+}
+.tree-wrap {
+  position: relative;
+  margin: 0 auto;
+}
+.tree-edges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tree-edges line {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.tree-edges line.ghost {
+  stroke-dasharray: 4 4;
+  opacity: 0.5;
+}
+.tnode {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-weight: 700;
+  font-size: 14px;
+  transition: background 0.25s, opacity 0.25s;
+}
+.tnode.ghost {
+  border-style: dashed;
+  color: var(--muted);
+  background: transparent;
+}
+.tnode.mark-focus {
+  background: var(--focus-soft);
+  border-color: var(--focus);
+}
+.tnode.mark-good {
+  background: var(--good-soft);
+  border-color: var(--good);
+}
+.tnode.mark-bad {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+}
+.tnode.mark-done {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+.tnode.mark-gone {
+  opacity: 0.25;
+}
+.tnode.draggable:hover {
+  border-color: var(--accent);
+}
+.tnote {
+  position: absolute;
+  top: calc(100% + 1px);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.tpointer {
+  position: absolute;
+}
+.tnode {
+  transition: left 0.35s ease, top 0.35s ease, background 0.25s;
+}

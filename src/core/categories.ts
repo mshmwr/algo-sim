@@ -91,7 +91,19 @@ export const CATEGORIES: Category[] = [
       'Inserting or deleting only rewires a few pointers, so it is O(1) (an array must shift elements). Common tricks: several pointers at once (fast/slow to find the middle or a cycle, two pointers n apart), a dummy head to simplify edges, and reversing arrows in place.',
     ),
   },
-  { id: 'trees', name: L('樹', 'Trees'), total: 15 },
+  {
+    id: 'trees',
+    name: L('樹', 'Trees'),
+    total: 15,
+    definition: L(
+      '二元樹的每個節點最多有左、右兩個子節點。二元搜尋樹（BST）多一條規則：左子樹的值都比節點小、右子樹都比節點大。走訪方式有前序（根→左→右）、中序（左→根→右）、後序（左→右→根）和一層一層的 BFS。',
+      'Each node of a binary tree has at most a left and a right child. A binary search tree (BST) adds a rule: everything in the left subtree is smaller and everything in the right is larger. Traversals: pre-order (node, left, right), in-order (left, node, right), post-order (left, right, node), and level-by-level BFS.',
+    ),
+    purpose: L(
+      '大部分樹的題目都是「對每個節點做同一件事，再把結果往上或往下傳」：要子樹的答案才能算自己（高度、直徑、路徑和）用後序；要把資訊往下帶（最大值、上下界）用前序；要一層一層看（每層、右視圖）用 BFS；BST 的中序剛好是排序好的順序。',
+      'Most tree problems do the same thing at every node and pass results up or down: use post-order when a node needs its subtrees\' answers (height, diameter, path sums), pre-order to carry information down (running max, bounds), BFS to work level by level, and a BST\'s in-order visits values in sorted order.',
+    ),
+  },
   { id: 'tries', name: L('字典樹', 'Tries'), total: 3 },
   { id: 'heap', name: L('堆積 / 優先佇列', 'Heap / Priority Queue'), total: 7 },
   { id: 'backtracking', name: L('回溯', 'Backtracking'), total: 9 },

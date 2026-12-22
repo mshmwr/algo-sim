@@ -125,7 +125,26 @@ export interface ListLayer {
   nullDropId?: string;
 }
 
-export type Layer = ArrayLayer | StackLayer | SetLayer | VarsLayer | ZonesLayer | ListLayer;
+/** A binary tree. Laid out by in-order position (x) and depth (y). */
+export interface TreeLayer {
+  kind: 'tree';
+  id: string;
+  label: L10n;
+  nodes: { id: number; value: string | number; ghost?: boolean }[];
+  left: Record<number, number | null>;
+  right: Record<number, number | null>;
+  root: number | null;
+  /** Small text under a node (e.g. a computed height). */
+  notes?: Record<number, string>;
+  pointers?: { name: string; node: number; color?: PointerColor }[];
+  marks?: Record<number, CellMark>;
+  dragPrefix?: string;
+  dragMask?: Record<number, boolean>;
+  dropPrefix?: string;
+  dropMask?: Record<number, boolean>;
+}
+
+export type Layer = ArrayLayer | StackLayer | SetLayer | VarsLayer | ZonesLayer | ListLayer | TreeLayer;
 
 // ---------- Problem definition ----------
 

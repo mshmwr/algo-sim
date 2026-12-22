@@ -94,6 +94,11 @@ export function dragIds(layers: Layer[]): { drags: string[]; drops: string[] } {
       if (l.itemDropPrefix) l.items.forEach((_, i) => drops.push(`${l.itemDropPrefix}:${i}`));
     } else if (l.kind === 'set') {
       if (l.dropId) drops.push(l.dropId);
+    } else if (l.kind === 'tree') {
+      for (const n of l.nodes) {
+        if (l.dragPrefix && l.dragMask?.[n.id] !== false) drags.push(`${l.dragPrefix}:${n.id}`);
+        if (l.dropPrefix && l.dropMask?.[n.id] !== false) drops.push(`${l.dropPrefix}:${n.id}`);
+      }
     } else if (l.kind === 'list') {
       for (const n of l.nodes) {
         if (l.dragPrefix && l.dragMask?.[n.id] !== false) drags.push(`${l.dragPrefix}:${n.id}`);
