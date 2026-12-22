@@ -117,7 +117,19 @@ export const CATEGORIES: Category[] = [
       'Built for prefix questions: does a prefix exist, autocomplete, finding many words at once in a grid or long text. Lookups depend only on the string length, not on how many words are stored, and a search can stop early once the path is no longer any word\'s prefix.',
     ),
   },
-  { id: 'heap', name: L('堆積 / 優先佇列', 'Heap / Priority Queue'), total: 7 },
+  {
+    id: 'heap',
+    name: L('堆積 / 優先佇列', 'Heap / Priority Queue'),
+    total: 7,
+    definition: L(
+      '堆積（heap）是一棵「每個父節點都比子節點小（最小堆）或大（最大堆）」的完全二元樹，通常用陣列存。最上面的根永遠是最小（或最大）值；push、pop 只要沿著一條路徑交換，O(log n)。Python 的 heapq 是最小堆。',
+      'A heap is a complete binary tree where every parent is smaller (min-heap) or larger (max-heap) than its children, usually stored in an array. The root is always the minimum (or maximum); push and pop swap along one path in O(log n). Python\'s heapq is a min-heap.',
+    ),
+    purpose: L(
+      '需要「一直拿出目前最小／最大的那一個」時用它：前 k 大／小（維持大小 k 的堆積）、合併多條有序資料、排程（每次挑最急的工作）、資料流的中位數（兩個堆積各管一半）。比每次都重新排序 O(n log n) 快得多。',
+      'Use it whenever you repeatedly need the current smallest or largest: top-k (keep a size-k heap), merging sorted streams, scheduling (always take the most urgent job), and a running median (two heaps, one per half). Far cheaper than re-sorting each time.',
+    ),
+  },
   { id: 'backtracking', name: L('回溯', 'Backtracking'), total: 9 },
   { id: 'graphs', name: L('圖', 'Graphs'), total: 13 },
   { id: 'advanced-graphs', name: L('進階圖論', 'Advanced Graphs'), total: 6 },
