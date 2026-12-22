@@ -195,7 +195,19 @@ export const CATEGORIES: Category[] = [
       'Comparing two sequences (LCS, edit distance, interleaving, regex), knapsack-style "pick items to reach a value" (coins, target sum), grid paths, and range problems (burst balloons). The key is listing every possible "last step" for a cell; each maps to one cell of the table. The fill order must have sources ready, and often only the previous row is needed, cutting space from O(m·n) to O(n).',
     ),
   },
-  { id: 'greedy', name: L('貪婪', 'Greedy'), total: 8 },
+  {
+    id: 'greedy',
+    name: L('貪婪', 'Greedy'),
+    total: 8,
+    definition: L(
+      '貪婪演算法每一步都做「眼前看起來最好」的選擇，而且做了就不回頭。它通常只掃一次資料，記住一兩個關鍵數字（目前最遠能到哪、目前累積多少、這一段要延伸到哪）。',
+      'A greedy algorithm makes the choice that looks best right now at every step and never takes it back. It usually scans the data once, keeping one or two key numbers (furthest reachable so far, running total, how far this part must reach).',
+    ),
+    purpose: L(
+      '當你能證明「局部最好的選擇不會害到之後」時用它，換來 O(n) 或 O(n log n) 的簡單解法；常見的證明方式是「換掉最佳解裡的一步也不會更差」。不確定時要小心：貪婪很容易寫出看起來對、其實錯的解（例如零錢兌換就不能先拿最大面額），這時要改用 DP。',
+      'Use it when you can show that the locally best choice never hurts later, earning a simple O(n) or O(n log n) solution; the usual proof is "swapping one step of an optimal solution for the greedy step is no worse". Be careful when unsure: greedy easily looks right but is wrong (Coin Change cannot take the largest coin first), and then DP is needed.',
+    ),
+  },
   { id: 'intervals', name: L('區間', 'Intervals'), total: 6 },
   { id: 'math-geometry', name: L('數學與幾何', 'Math & Geometry'), total: 8 },
   { id: 'bit-manipulation', name: L('位元運算', 'Bit Manipulation'), total: 7 },

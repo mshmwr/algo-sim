@@ -60,6 +60,7 @@ import { reconstructItinerary, minCostConnect, networkDelay, swimRisingWater, al
 import { climbingStairs, minCostStairs, houseRobber, houseRobberII, decodeWays, coinChange, maxProductSubarray, wordBreak, lis, partitionEqual } from './dp1d';
 import { longestPalindrome, palindromicSubstrings } from './palindromes';
 import { uniquePaths, lcs, stockCooldown, coinChangeII, targetSum, interleaving, longestIncreasingPath, distinctSubsequences, editDistance, burstBalloons, regexMatching } from './dp2d';
+import { maxSubarray, jumpGame, jumpGameII, gasStation, handOfStraights, mergeTriplets, partitionLabels, validParenString } from './greedy';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -208,6 +209,14 @@ export const PROBLEMS: Problem[] = [
   editDistance,
   burstBalloons,
   regexMatching,
+  maxSubarray,
+  jumpGame,
+  jumpGameII,
+  gasStation,
+  handOfStraights,
+  mergeTriplets,
+  partitionLabels,
+  validParenString,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);
