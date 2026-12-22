@@ -234,7 +234,19 @@ export const CATEGORIES: Category[] = [
       'When a problem seems to demand brute force or long simulation, look for a pattern or invariant first; it often drops time or space by a level (Pow from O(n) to O(log n), rotation with no extra matrix). Mind the edges: negatives, zero, a carry past the top digit, a single-row or single-column matrix.',
     ),
   },
-  { id: 'bit-manipulation', name: L('位元運算', 'Bit Manipulation'), total: 7 },
+  {
+    id: 'bit-manipulation',
+    name: L('位元運算', 'Bit Manipulation'),
+    total: 7,
+    definition: L(
+      '直接對整數的二進位位元操作：AND（&）、OR（|）、XOR（⊕ / ^）、位移（<< >>）。常用技巧：x ⊕ x = 0 讓成對的數字抵消、n & (n − 1) 消掉最低位的 1、i >> 1 去掉最低位、(n >> i) & 1 取第 i 位；加法可以拆成「不進位的和 a ⊕ b」加上「進位 (a & b) << 1」。',
+      'Operate directly on an integer’s binary bits: AND (&), OR (|), XOR (⊕ / ^), shifts (<< >>). Common tricks: x ⊕ x = 0 cancels pairs, n & (n − 1) clears the lowest 1, i >> 1 drops the lowest bit, (n >> i) & 1 reads bit i; addition splits into the carry-free sum a ⊕ b plus the carry (a & b) << 1.',
+    ),
+    purpose: L(
+      '用 O(1) 額外空間取代雜湊表或排序（找落單、找缺少的數字），或把逐位處理變快。題目提到「不能用額外空間」「不能用 + −」「二進位」「成對出現」時，先想 XOR 和位元技巧。注意語言差異：Python 整數沒有固定位數，處理負數要自己加 32 位元遮罩。',
+      'Replace a hash map or a sort with O(1) extra space (find the odd one out, the missing number), or speed up per-bit work. When a problem says “no extra space”, “without + or −”, “binary” or “appears twice”, think XOR and bit tricks. Mind the language: Python ints are unbounded, so negatives need a 32-bit mask.',
+    ),
+  },
 ];
 
 export const categoryById = (id: CategoryId) => CATEGORIES.find((c) => c.id === id)!;

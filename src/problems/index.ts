@@ -63,6 +63,7 @@ import { uniquePaths, lcs, stockCooldown, coinChangeII, targetSum, interleaving,
 import { maxSubarray, jumpGame, jumpGameII, gasStation, handOfStraights, mergeTriplets, partitionLabels, validParenString } from './greedy';
 import { insertInterval, mergeIntervals, nonOverlapping, meetingRooms, meetingRoomsII, minIntervalQuery } from './intervals';
 import { rotateImage, spiralMatrix, setMatrixZeroes, happyNumber, plusOne, powXN, multiplyStrings, detectSquares } from './mathGeometry';
+import { singleNumber, numberOf1Bits, countingBits, reverseBits, missingNumber, sumTwoIntegers, reverseInteger } from './bits';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -233,6 +234,13 @@ export const PROBLEMS: Problem[] = [
   powXN,
   multiplyStrings,
   detectSquares,
+  singleNumber,
+  numberOf1Bits,
+  countingBits,
+  reverseBits,
+  missingNumber,
+  sumTwoIntegers,
+  reverseInteger,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);
