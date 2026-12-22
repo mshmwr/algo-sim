@@ -1415,3 +1415,82 @@ h2 {
 .scene > .layer-zones {
   margin-top: 12px;
 }
+
+/* ---------- linked list ---------- */
+.list-scroll {
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.list-wrap {
+  position: relative;
+  margin: 0 auto;
+}
+.list-body {
+  position: relative;
+}
+.list-arrows {
+  position: absolute;
+  inset: 0;
+  color: var(--muted);
+  overflow: visible;
+  pointer-events: none;
+}
+.list-arrows .arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.list-arrows .arrow.dashed {
+  stroke: var(--ptr-b);
+  stroke-dasharray: 4 3;
+  stroke-width: 1.5;
+}
+.lnode {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-weight: 700;
+  font-size: 14px;
+  transition: background 0.25s, opacity 0.25s;
+}
+.lnode.lnull {
+  border-style: dashed;
+  color: var(--muted);
+  background: transparent;
+}
+.lnode.mark-focus {
+  background: var(--focus-soft);
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+.lnode.mark-good {
+  background: var(--good-soft);
+  box-shadow: inset 0 0 0 2px var(--good);
+}
+.lnode.mark-bad {
+  background: var(--bad-soft);
+  box-shadow: inset 0 0 0 2px var(--bad);
+}
+.lnode.mark-done {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+.lnode.mark-gone {
+  opacity: 0.25;
+}
+.lnode.draggable:hover {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.null-badge {
+  position: absolute;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 11px;
+  color: var(--muted);
+}

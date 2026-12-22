@@ -9,6 +9,17 @@ import { encodeDecode } from './encodeDecode';
 import { validSudoku } from './validSudoku';
 import { longestConsecutive } from './longestConsecutive';
 import { binarySearch } from './binarySearch';
+import { reverseList } from './reverseList';
+import { mergeTwoLists } from './mergeTwoLists';
+import { listCycle } from './listCycle';
+import { removeNthFromEnd } from './removeNthFromEnd';
+import { reorderList } from './reorderList';
+import { copyRandomList } from './copyRandomList';
+import { addTwoNumbers } from './addTwoNumbers';
+import { findDuplicate } from './findDuplicate';
+import { lruCache } from './lruCache';
+import { mergeKLists } from './mergeKLists';
+import { reverseKGroup } from './reverseKGroup';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -70,6 +81,17 @@ export const PROBLEMS: Problem[] = [
   searchRotated,
   timeMap,
   medianTwoArrays,
+  reverseList,
+  mergeTwoLists,
+  listCycle,
+  reorderList,
+  removeNthFromEnd,
+  copyRandomList,
+  addTwoNumbers,
+  findDuplicate,
+  lruCache,
+  mergeKLists,
+  reverseKGroup,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);

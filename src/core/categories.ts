@@ -78,7 +78,19 @@ export const CATEGORIES: Category[] = [
       'Cuts a linear O(n) search to O(log n): about 20 looks for a million items. It works beyond finding a number: whenever you can tell "is the answer left or right?", e.g. rotated arrays, the first position meeting a condition, or binary search on the answer.',
     ),
   },
-  { id: 'linked-list', name: L('鏈結串列', 'Linked List'), total: 11 },
+  {
+    id: 'linked-list',
+    name: L('鏈結串列', 'Linked List'),
+    total: 11,
+    definition: L(
+      '鏈結串列是一串節點，每個節點存一個值和一個指向下一個節點的指標（next），最後一個指向 null。和陣列不同，它不能用索引直接跳到第 k 個，只能從頭一個一個走。',
+      'A linked list is a chain of nodes, each holding a value and a pointer to the next node; the last points to null. Unlike an array you cannot jump to index k; you walk from the head one node at a time.',
+    ),
+    purpose: L(
+      '優點是插入、刪除只要改幾個指標，O(1) 就能完成（陣列要整段搬移）。常見技巧：多個指標同時走（快慢指標找中點、找環；前後指標相隔 n 步）、用 dummy 頭節點簡化邊界、原地反轉箭頭。',
+      'Inserting or deleting only rewires a few pointers, so it is O(1) (an array must shift elements). Common tricks: several pointers at once (fast/slow to find the middle or a cycle, two pointers n apart), a dummy head to simplify edges, and reversing arrows in place.',
+    ),
+  },
   { id: 'trees', name: L('樹', 'Trees'), total: 15 },
   { id: 'tries', name: L('字典樹', 'Tries'), total: 3 },
   { id: 'heap', name: L('堆積 / 優先佇列', 'Heap / Priority Queue'), total: 7 },

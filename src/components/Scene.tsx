@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import type { ArrayLayer, Layer, SetLayer, StackLayer, VarsLayer, ZonesLayer } from '../core/types';
+import type { ArrayLayer, Layer, ListLayer, SetLayer, StackLayer, VarsLayer, ZonesLayer } from '../core/types';
 import { ui, useLang } from '../i18n';
 import { useDraggable, useDroppable } from './drag';
+import { ListView } from './ListView';
 
 const cellSize = (n: number) => (n > 18 ? 28 : n > 13 ? 34 : 44);
 
@@ -203,14 +204,12 @@ function ZonesView({ layer }: { layer: ZonesLayer }) {
 }
 
 export function Scene({ layers }: { layers: Layer[] }) {
-  const arrays = layers.filter((l): l is ArrayLayer => l.kind === 'array');
+  const main = layers.filter((l): l is ArrayLayer | ListLayer => l.kind === 'array' || l.kind === 'list');
   const zones = layers.filter((l): l is ZonesLayer => l.kind === 'zones');
-  const side = layers.filter((l) => l.kind !== 'array' && l.kind !== 'zones');
+  const side = layers.filter((l) => l.kind !== 'array' && l.kind !== 'list' && l.kind !== 'zones');
   return (
     <div className="scene">
-      {arrays.map((l) => (
-        <ArrayView key={l.id} layer={l} />
-      ))}
+      {main.map((l) => (l.kind === 'list' ? <ListView key={l.id} layer={l} /> : <ArrayView key={l.id} layer={l} />))}
       {side.length > 0 && (
         <div className="scene-side">
           {side.map((l) =>

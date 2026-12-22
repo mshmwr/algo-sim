@@ -101,7 +101,31 @@ export interface VarsLayer {
   vars: { name: string; value: string | number | boolean; highlight?: boolean }[];
 }
 
-export type Layer = ArrayLayer | StackLayer | SetLayer | VarsLayer | ZonesLayer;
+/** A linked list drawn as nodes with arrows. Node ids are stable; arrows come from `next`. */
+export interface ListLayer {
+  kind: 'list';
+  id: string;
+  label: L10n;
+  /** Nodes in display order (left → right). */
+  nodes: { id: number; value: string | number }[];
+  /** next[id] = target node id, null for ∅, or missing for no arrow. */
+  next: Record<number, number | null>;
+  /** Secondary arrows (e.g. random pointers), drawn dashed. */
+  extra?: Record<number, number | null>;
+  /** Pointer labels above nodes; node null points at the ∅ slot. */
+  pointers?: { name: string; node: number | null; color?: PointerColor }[];
+  marks?: Record<number, CellMark>;
+  /** Nodes become draggable / droppable as `${prefix}:${nodeId}`. */
+  dragPrefix?: string;
+  dragMask?: Record<number, boolean>;
+  dropPrefix?: string;
+  dropMask?: Record<number, boolean>;
+  /** Show a ∅ slot at the end; with an id it is also a drop target. */
+  nullSlot?: boolean;
+  nullDropId?: string;
+}
+
+export type Layer = ArrayLayer | StackLayer | SetLayer | VarsLayer | ZonesLayer | ListLayer;
 
 // ---------- Problem definition ----------
 
