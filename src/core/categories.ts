@@ -143,7 +143,19 @@ export const CATEGORIES: Category[] = [
       'Use it when asked to list all subsets, permutations, combinations, partitions or placements. Two keys: avoid duplicates (sort and skip equal values within a level, only pick later items) and prune (stop as soon as a path cannot succeed), which shrinks an exponential search dramatically.',
     ),
   },
-  { id: 'graphs', name: L('圖', 'Graphs'), total: 13 },
+  {
+    id: 'graphs',
+    name: L('圖', 'Graphs'),
+    total: 13,
+    definition: L(
+      '圖是「節點加上連接它們的邊」。邊可以有方向（先修課 → 後修課）或沒有方向（朋友關係）。方格也是一種圖：每一格是節點，上下左右相鄰就有邊。走訪圖的兩種基本方式是 BFS（用佇列，一層一層往外）和 DFS（用遞迴或堆疊，一路走到底再回頭），都要記錄看過的節點，避免繞圈。',
+      'A graph is nodes plus the edges between them. Edges can be directed (prerequisite → course) or undirected (friendship). A grid is a graph too: each cell is a node with edges to its four neighbours. The two basic traversals are BFS (a queue, level by level) and DFS (recursion or a stack, deep first, then back), both tracking seen nodes to avoid cycles.',
+    ),
+    purpose: L(
+      '連通性問題（有幾塊、能不能到）用 BFS/DFS 或併查集；「最少幾步」用 BFS，因為它一層一層擴散，第一次走到就是最短距離；多個起點同時擴散用多源 BFS；有先後順序的依賴關係（排課、建置順序）用拓撲排序，順便檢查有沒有環。',
+      'Connectivity (how many regions, can A reach B) uses BFS/DFS or union-find; "fewest steps" uses BFS, whose level-by-level spread reaches each node first by a shortest path; many simultaneous starts use multi-source BFS; ordering with dependencies (course plans, build order) uses topological sort, which also detects cycles.',
+    ),
+  },
   { id: 'advanced-graphs', name: L('進階圖論', 'Advanced Graphs'), total: 6 },
   { id: 'dp-1d', name: L('一維動態規劃', '1-D Dynamic Programming'), total: 12 },
   { id: 'dp-2d', name: L('二維動態規劃', '2-D Dynamic Programming'), total: 11 },

@@ -1602,3 +1602,8 @@ h2 {
   opacity: 0.15;
   stroke-dasharray: 4 4;
 }
+.layer-graph .tnote {
+  top: auto;
+  bottom: -4px;
+  left: calc(100% + 3px);
+}

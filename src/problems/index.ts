@@ -54,6 +54,8 @@ import { wordSearch } from './wordSearch';
 import { palindromePartitioning } from './palindromePartitioning';
 import { letterCombinations } from './letterCombinations';
 import { nQueens } from './nQueens';
+import { numIslands, maxAreaIsland, rottingOranges, wallsAndGates, surroundedRegions, pacificAtlantic } from './floodProblems';
+import { cloneGraph, courseSchedule, courseScheduleII, connectedComponents, redundantConnection, graphValidTree, wordLadder } from './graphProblems';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -160,6 +162,19 @@ export const PROBLEMS: Problem[] = [
   palindromePartitioning,
   letterCombinations,
   nQueens,
+  numIslands,
+  maxAreaIsland,
+  pacificAtlantic,
+  surroundedRegions,
+  rottingOranges,
+  wallsAndGates,
+  cloneGraph,
+  courseSchedule,
+  courseScheduleII,
+  graphValidTree,
+  connectedComponents,
+  redundantConnection,
+  wordLadder,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);
