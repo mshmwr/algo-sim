@@ -208,7 +208,19 @@ export const CATEGORIES: Category[] = [
       'Use it when you can show that the locally best choice never hurts later, earning a simple O(n) or O(n log n) solution; the usual proof is "swapping one step of an optimal solution for the greedy step is no worse". Be careful when unsure: greedy easily looks right but is wrong (Coin Change cannot take the largest coin first), and then DP is needed.',
     ),
   },
-  { id: 'intervals', name: L('區間', 'Intervals'), total: 6 },
+  {
+    id: 'intervals',
+    name: L('區間', 'Intervals'),
+    total: 6,
+    definition: L(
+      '區間題的資料是一段段 [開始, 結束]。幾乎都從「排序」開始：按開始時間排序後，會重疊的區間就會相鄰，只要拿目前這段和「上一段（或結果的最後一段）」比較就好。另一招是把開始和結束拆成時間軸上的事件來掃。',
+      'Interval problems deal with [start, end] ranges. Nearly all begin by sorting: ordered by start, overlapping intervals become neighbours, so each one only needs comparing with the previous (or the last merged) one. Another trick is splitting starts and ends into timeline events and sweeping them.',
+    ),
+    purpose: L(
+      '排程、行事曆、資源分配這類問題：合併重疊、插入新區間、判斷撞期、最少要幾間會議室、最少移除幾個。兩個區間 [a, b] 和 [c, d] 重疊的條件是 a ≤ d 而且 c ≤ b；排序後通常只剩一個比較。排序 O(n log n) 之後掃一次，取代 O(n²) 的兩兩比較；需要「目前還開著的區間裡最小的」時再加一個堆積。',
+      'Scheduling, calendars and resource allocation: merge overlaps, insert an interval, detect clashes, count rooms, minimise removals. [a, b] and [c, d] overlap when a ≤ d and c ≤ b; after sorting usually one comparison remains. Sorting in O(n log n) plus one pass replaces O(n²) pairwise checks; add a heap when you need "the smallest among the intervals still open".',
+    ),
+  },
   { id: 'math-geometry', name: L('數學與幾何', 'Math & Geometry'), total: 8 },
   { id: 'bit-manipulation', name: L('位元運算', 'Bit Manipulation'), total: 7 },
 ];
