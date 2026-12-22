@@ -28,7 +28,7 @@ export type CategoryId =
 
 // ---------- Scene (what the visualizer draws) ----------
 
-export type CellMark = 'good' | 'bad' | 'focus' | 'done' | 'gone';
+export type CellMark = 'good' | 'bad' | 'focus' | 'done' | 'gone' | 'head';
 export type PointerColor = 'a' | 'b' | 'c';
 
 export interface ArrayLayer {

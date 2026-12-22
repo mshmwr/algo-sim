@@ -182,7 +182,19 @@ export const CATEGORIES: Category[] = [
       'Use it when a problem asks for a max, min, count of ways, or feasibility, and each choice depends only on a few earlier steps. Plain recursion recomputes the same subproblems (exponential); DP brings it to polynomial time. Recipe: define dp → find the transition → set base cases → pick the fill order.',
     ),
   },
-  { id: 'dp-2d', name: L('二維動態規劃', '2-D Dynamic Programming'), total: 11 },
+  {
+    id: 'dp-2d',
+    name: L('二維動態規劃', '2-D Dynamic Programming'),
+    total: 11,
+    definition: L(
+      '2-D DP 的狀態有兩個維度，通常是 dp[i][j] =「第一個字串前 i 個字、第二個字串前 j 個字」、「前 i 個物品、容量 j」、「區間 [i, j]」或「第 i 天、狀態 j」的答案。每一格由表格裡相鄰的幾格算出來：上面、左邊、左上角，或更短的區間。',
+      'In 2-D DP the state has two dimensions, usually dp[i][j] = the answer for "the first i chars of one string and the first j of another", "the first i items with capacity j", "the range [i, j]" or "day i in state j". Each cell follows from a few neighbours: above, left, top-left, or shorter ranges.',
+    ),
+    purpose: L(
+      '比較兩個序列（LCS、編輯距離、交錯字串、正規表達式）、背包類的「挑一些東西湊出某個值」（零錢、目標和）、網格路徑，以及區間問題（戳氣球）。重點是看清楚每一格「最後一步」有哪幾種可能，每一種對應表格裡的一格。填表順序要保證來源格已經算好；常常只需要上一列，可以把空間從 O(m·n) 壓到 O(n)。',
+      'Comparing two sequences (LCS, edit distance, interleaving, regex), knapsack-style "pick items to reach a value" (coins, target sum), grid paths, and range problems (burst balloons). The key is listing every possible "last step" for a cell; each maps to one cell of the table. The fill order must have sources ready, and often only the previous row is needed, cutting space from O(m·n) to O(n).',
+    ),
+  },
   { id: 'greedy', name: L('貪婪', 'Greedy'), total: 8 },
   { id: 'intervals', name: L('區間', 'Intervals'), total: 6 },
   { id: 'math-geometry', name: L('數學與幾何', 'Math & Geometry'), total: 8 },

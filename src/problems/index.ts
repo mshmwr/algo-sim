@@ -59,6 +59,7 @@ import { cloneGraph, courseSchedule, courseScheduleII, connectedComponents, redu
 import { reconstructItinerary, minCostConnect, networkDelay, swimRisingWater, alienDictionary, cheapestFlights } from './advancedGraphs';
 import { climbingStairs, minCostStairs, houseRobber, houseRobberII, decodeWays, coinChange, maxProductSubarray, wordBreak, lis, partitionEqual } from './dp1d';
 import { longestPalindrome, palindromicSubstrings } from './palindromes';
+import { uniquePaths, lcs, stockCooldown, coinChangeII, targetSum, interleaving, longestIncreasingPath, distinctSubsequences, editDistance, burstBalloons, regexMatching } from './dp2d';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -196,6 +197,17 @@ export const PROBLEMS: Problem[] = [
   wordBreak,
   lis,
   partitionEqual,
+  uniquePaths,
+  lcs,
+  stockCooldown,
+  coinChangeII,
+  targetSum,
+  interleaving,
+  longestIncreasingPath,
+  distinctSubsequences,
+  editDistance,
+  burstBalloons,
+  regexMatching,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);

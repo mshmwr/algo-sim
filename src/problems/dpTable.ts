@@ -29,6 +29,10 @@ export interface DpSpec<C> {
   input?(ctx: C): { label: L10n; values: (string | number)[] };
   cellName(ctx: C, r: number, i: number): string;
   extraLayers?(st: DpState<C>): Layer[];
+  /** Sum only: terms worth 0 add nothing, so they are left out (all zero → tap the empty zone). */
+  skipZero?: boolean;
+  /** Draw the rows as one grid with a header row and a header column instead of labelled rows. */
+  grid?(ctx: C): { label: L10n; colHeads: string[]; rowHeads: string[] };
 }
 export type DpState<C> = { ctx: C; vals: Val[][]; k: number; used: number[]; done: boolean };
 
@@ -42,10 +46,14 @@ export function makeDp<I, C>(
   const { spec } = meta;
   const cur = (st: DpState<C>) => spec.order(st.ctx)[st.k];
   const comb = (st: DpState<C>): Combine => (typeof spec.combine === 'function' ? spec.combine(cur(st)[0]) : spec.combine);
-  const termsOf = (st: DpState<C>) => {
+  const rawTerms = (st: DpState<C>) => {
     const [r, i] = cur(st);
     return spec.terms(st.ctx, st.vals, r, i);
   };
+  const termsOf = (st: DpState<C>) => (spec.skipZero ? rawTerms(st).filter((t) => t.value !== 0) : rawTerms(st));
+  /** Grid mode puts a header cell in front of each row, so table column i sits at position i + 1. */
+  const off = (_st: DpState<C>) => (spec.grid ? 1 : 0);
+  const shift = (id: string, d: number) => (/^[dt]\d+:/.test(id) ? id.replace(/:(\d+)$/, (_, n) => `:${Number(n) + d}`) : id);
   const bestIdx = (st: DpState<C>, ts: Term[]) => {
     const c = comb(st);
     if (c === 'or') return ts.flatMap((t, k) => (t.value === true ? [k] : []));
@@ -126,24 +134,30 @@ export function makeDp<I, C>(
       const inp = spec.input?.(st.ctx);
       const layers: Layer[] = [];
       if (inp) layers.push({ kind: 'array', id: 'input', label: inp.label, values: inp.values, dragPrefix: st.done ? undefined : 'x' });
+      const g = spec.grid?.(st.ctx);
+      const o = off(st);
+      if (g) layers.push({ kind: 'array', id: 'heads', label: g.label, values: ['', ...g.colHeads], marks: Object.fromEntries(['', ...g.colHeads].map((_, k) => [k, 'head'])), compact: true });
       spec.rows(st.ctx).forEach((row, r) => {
         const marks: Record<number, CellMark> = {};
-        if (at && at[0] === r) marks[at[1]] = 'focus';
-        const values = st.vals[r].map((v, i) => (at && at[0] === r && at[1] === i && st.used.length ? `${partial(st)}+…` : showVal(v)));
+        if (g) marks[0] = 'head';
+        if (at && at[0] === r) marks[at[1] + o] = 'focus';
+        const cells = st.vals[r].map((v, i) => (at && at[0] === r && at[1] === i && st.used.length ? `${partial(st)}+…` : showVal(v)));
         layers.push({
           kind: 'array',
           id: `dp${r}`,
-          label: row.label,
-          values,
+          label: g ? L('', '') : row.label,
+          values: g ? [g.rowHeads[r] ?? '', ...cells] : cells,
           marks,
+          ...(g ? { compact: true } : {}),
           dragPrefix: st.done ? undefined : `d${r}`,
-          dragMask: st.vals[r].map((v) => v !== null),
+          dragMask: [...(g ? [false] : []), ...st.vals[r].map((v) => v !== null)],
           dropPrefix: at && at[0] === r ? `t${r}` : undefined,
-          dropMask: st.vals[r].map((_, i) => !!at && at[1] === i),
+          dropMask: [...(g ? [false] : []), ...st.vals[r].map((_, i) => !!at && at[1] === i)],
         });
       });
       layers.push(...(spec.extraLayers?.(st) ?? []));
-      layers.push({ kind: 'zones', id: 'zones', zones: [{ id: spec.empty.zone, label: spec.empty.label, tone: 'trash' }] });
+      // zone 'none' = this problem always has a source, so there is nothing to tap
+      if (spec.empty.zone !== 'none') layers.push({ kind: 'zones', id: 'zones', zones: [{ id: spec.empty.zone, label: spec.empty.label, tone: 'trash' }] });
       return layers;
     },
     drag: {
@@ -163,19 +177,23 @@ export function makeDp<I, C>(
           mixed: 'Fill the yellow cell in order: on the max row drag the source giving the largest value, on the min row the one giving the smallest.',
         }[typeof spec.combine === 'function' ? 'mixed' : spec.combine],
       ),
-      tapZones: [spec.empty.zone],
+      tapZones: spec.empty.zone === 'none' ? [] : [spec.empty.zone],
       moves(st): DragMove[] {
         const [r, i] = cur(st);
         const ts = termsOf(st);
-        return correct(st).map((a) => (a === 'empty' ? { action: a, from: TAP, to: spec.empty.zone } : { action: a, from: ts[Number(a.split('@')[1])].src, to: `t${r}:${i}` }));
+        return correct(st).map((a) => (a === 'empty' ? { action: a, from: TAP, to: spec.empty.zone } : { action: a, from: shift(ts[Number(a.split('@')[1])].src, off(st)), to: `t${r}:${i + off(st)}` }));
       },
-      whyWrong(st, from, to) {
+      whyWrong(st, rawFrom, rawTo) {
+        const from = shift(rawFrom, -off(st));
+        const to = shift(rawTo, -off(st));
         const [r, i] = cur(st);
         const name = spec.cellName(st.ctx, r, i);
         const ts = termsOf(st);
         if (from === TAP) return p.whyWrong(st, 'empty') ?? L('', '');
         if (to === spec.empty.zone) return L(`拖到 ${name} 上，不是這裡。`, `Drop it on ${name}, not here.`);
         const k = ts.findIndex((t) => t.src === from);
+        const zero = spec.skipZero ? rawTerms(st).find((t) => t.src === from && t.value === 0) : undefined;
+        if (zero) return L(`${zero.why.zh}：是 0，加了也不會變，跳過它。`, `${zero.why.en}: it is 0 and adds nothing, so skip it.`);
         if (k < 0) return spec.whyNotTerm(st.ctx, st.vals, r, i, from);
         if (comb(st) === 'sum') return L(`這個來源已經加過了。`, 'This source was already added.');
         if (comb(st) === 'or') return L(`${ts[k].why.zh}，是 F，接不上。`, `${ts[k].why.en}: that is F, so it doesn't connect.`);

@@ -1622,3 +1622,11 @@ h2 {
 .graph-edges .elabel.e-gone {
   opacity: 0.3;
 }
+
+/* header cells of a DP grid (letters of the strings, row / column indices) */
+.cell.mark-head {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+}
