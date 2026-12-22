@@ -62,6 +62,7 @@ import { longestPalindrome, palindromicSubstrings } from './palindromes';
 import { uniquePaths, lcs, stockCooldown, coinChangeII, targetSum, interleaving, longestIncreasingPath, distinctSubsequences, editDistance, burstBalloons, regexMatching } from './dp2d';
 import { maxSubarray, jumpGame, jumpGameII, gasStation, handOfStraights, mergeTriplets, partitionLabels, validParenString } from './greedy';
 import { insertInterval, mergeIntervals, nonOverlapping, meetingRooms, meetingRoomsII, minIntervalQuery } from './intervals';
+import { rotateImage, spiralMatrix, setMatrixZeroes, happyNumber, plusOne, powXN, multiplyStrings, detectSquares } from './mathGeometry';
 import { searchMatrix } from './searchMatrix';
 import { kokoBananas } from './kokoBananas';
 import { searchRotated } from './searchRotated';
@@ -224,6 +225,14 @@ export const PROBLEMS: Problem[] = [
   meetingRooms,
   meetingRoomsII,
   minIntervalQuery,
+  rotateImage,
+  spiralMatrix,
+  setMatrixZeroes,
+  happyNumber,
+  plusOne,
+  powXN,
+  multiplyStrings,
+  detectSquares,
 ];
 
 export const problemById = (id: string) => PROBLEMS.find((p) => p.id === id);

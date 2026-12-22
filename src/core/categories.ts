@@ -221,7 +221,19 @@ export const CATEGORIES: Category[] = [
       'Scheduling, calendars and resource allocation: merge overlaps, insert an interval, detect clashes, count rooms, minimise removals. [a, b] and [c, d] overlap when a ≤ d and c ≤ b; after sorting usually one comparison remains. Sorting in O(n log n) plus one pass replaces O(n²) pairwise checks; add a heap when you need "the smallest among the intervals still open".',
     ),
   },
-  { id: 'math-geometry', name: L('數學與幾何', 'Math & Geometry'), total: 8 },
+  {
+    id: 'math-geometry',
+    name: L('數學與幾何', 'Math & Geometry'),
+    total: 8,
+    definition: L(
+      '這一類沒有固定的資料結構，靠的是數學性質或座標上的規律：矩陣旋轉可以拆成轉置加翻轉、螺旋走訪用四條邊界往內縮、大數用陣列模擬直式運算、次方用二進位拆開、循環用集合或快慢指標偵測、正方形由對角線決定。',
+      'These problems have no fixed data structure; they rely on a mathematical property or a pattern in coordinates: a rotation is a transpose plus a flip, a spiral walk shrinks four bounds, big numbers simulate long arithmetic in an array, powers split along binary digits, cycles are caught with a set or fast / slow pointers, and a square is fixed by its diagonal.',
+    ),
+    purpose: L(
+      '題目看起來要硬算或模擬很多步時，先找規律或不變量，常常能把時間或空間降一個等級（例如 Pow 從 O(n) 到 O(log n)、矩陣旋轉不用額外空間）。注意邊界：負數、0、進位到最高位、矩陣只有一列或一欄。',
+      'When a problem seems to demand brute force or long simulation, look for a pattern or invariant first; it often drops time or space by a level (Pow from O(n) to O(log n), rotation with no extra matrix). Mind the edges: negatives, zero, a carry past the top digit, a single-row or single-column matrix.',
+    ),
+  },
   { id: 'bit-manipulation', name: L('位元運算', 'Bit Manipulation'), total: 7 },
 ];
 
