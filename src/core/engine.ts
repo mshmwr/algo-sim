@@ -114,3 +114,32 @@ export function dragIds(layers: Layer[]): { drags: string[]; drops: string[] } {
   }
   return { drags, drops };
 }
+
+const CUT_ZH = /[。；：]/;
+const CUT_EN = /(?:[.;:](?:\s|$))/;
+function clip(s: string, cut: RegExp, max: number): string {
+  const m = cut.exec(s);
+  let head = (m && m.index >= 4 ? s.slice(0, m.index) : s).trim();
+  if ([...head].length > max) head = [...head].slice(0, max - 1).join('') + '…';
+  return head;
+}
+
+export interface StepInfo {
+  /** Short headline taken from the step's explanation. */
+  title: L10n;
+  /** Which kind of move this step is (the option it took). */
+  tag: L10n;
+  /** Option index for colouring; -1 for the start. */
+  tone: number;
+}
+
+/** Headline, tag and colour for step i of a trace, for the walkthrough timeline. */
+export function stepInfo<I, S>(p: Problem<I, S>, trace: TraceStep<S>[], i: number): StepInfo {
+  const step = trace[i];
+  const title = L(clip(step.note.zh, CUT_ZH, 30), clip(step.note.en, CUT_EN, 48));
+  if (!step.action) return { title, tag: L('開始', 'Start'), tone: -1 };
+  const base = baseAction(step.action);
+  const opts = p.options(trace[i - 1].state);
+  const idx = opts.findIndex((o) => o.id === base);
+  return { title, tag: idx >= 0 ? opts[idx].label : L(base, base), tone: idx < 0 ? 0 : idx % 4 };
+}

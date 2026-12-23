@@ -1630,3 +1630,297 @@ h2 {
   color: var(--muted);
   font-weight: 700;
 }
+
+/* ---------- course sidebar ---------- */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.list-toggle {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.with-sidebar {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+}
+.with-sidebar > .page {
+  width: 100%;
+}
+.sidebar {
+  position: sticky;
+  top: 57px;
+  align-self: start;
+  height: calc(100vh - 57px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding: 12px 8px 32px;
+  background: var(--bg);
+}
+.sb-top,
+.sb-backdrop {
+  display: none;
+}
+.sb-cat + .sb-cat {
+  margin-top: 2px;
+}
+.sb-head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 6px;
+  row-gap: 5px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  border-radius: 9px;
+  padding: 7px 8px;
+  text-align: left;
+  color: var(--text);
+  font-size: 14px;
+}
+.sb-head:hover {
+  background: var(--surface-2);
+}
+.sb-cat.current > .sb-head .sb-name {
+  color: var(--accent);
+  font-weight: 700;
+}
+.sb-caret {
+  color: var(--muted);
+  font-size: 11px;
+}
+.sb-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-count {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sb-count.full {
+  color: var(--good);
+  font-weight: 700;
+}
+.sb-bar {
+  grid-column: 2 / 4;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.sb-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--good);
+  border-radius: 2px;
+}
+.sb-list {
+  list-style: none;
+  margin: 2px 0 6px;
+  padding: 0 0 0 14px;
+}
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.sb-item:hover {
+  background: var(--surface-2);
+  text-decoration: none;
+}
+.sb-item.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.sb-num {
+  color: var(--muted);
+  font-size: 12px;
+  min-width: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.sb-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .list-toggle {
+    display: inline-block;
+  }
+  .with-sidebar {
+    display: block;
+  }
+  .sidebar {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    height: 100vh;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    box-shadow: var(--shadow);
+    background: var(--surface);
+  }
+  .sidebar.open {
+    transform: none;
+  }
+  .sb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: -12px;
+    z-index: 1;
+    margin: -12px -8px 8px;
+    padding: 8px 8px 8px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .sb-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    background: rgb(0 0 0 / 35%);
+  }
+}
+
+/* ---------- walkthrough step titles + timeline ---------- */
+.caption-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.caption-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 2px 0 4px;
+}
+.step-tag {
+  display: inline-block;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  flex: none;
+}
+.tone--1 {
+  color: var(--muted);
+}
+.tone-0 {
+  color: var(--accent);
+}
+.tone-1 {
+  color: var(--ptr-b);
+}
+.tone-2 {
+  color: var(--ptr-c);
+}
+.tone-3 {
+  color: var(--ptr-a);
+}
+.tone-done {
+  color: var(--good);
+}
+.timeline-box {
+  margin-top: 14px;
+}
+.timeline-box h3 {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.tl-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  padding: 5px 8px;
+  text-align: left;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.tl-row:hover {
+  background: var(--surface);
+}
+.tl-row.past {
+  color: var(--muted);
+}
+.tl-row.on {
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 600;
+  color: var(--text);
+}
+.tl-num {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.tl-row.past .tl-num {
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+.tl-row.on .tl-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.tl-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .tl-row .step-tag {
+    display: none;
+  }
+}

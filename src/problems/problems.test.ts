@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { baseAction, buildTrace, dragIds, hintsFor, judge, judgeMove, MAX_STEPS } from '../core/engine';
+import { baseAction, buildTrace, dragIds, hintsFor, judge, judgeMove, MAX_STEPS, stepInfo } from '../core/engine';
 import { CATEGORIES } from '../core/categories';
 import { PROBLEMS } from './index';
 import { TAP } from '../core/types';
@@ -113,4 +113,21 @@ describe.each(PROBLEMS.filter((p) => p.drag).map((p) => [p.id, p] as const))('%s
       expect(p.verify(input, p.answer(s))).toBe(true);
     }
   }, 60_000);
+});
+
+describe('walkthrough step titles', () => {
+  it('every step of every example has a non-empty title and tag', () => {
+    for (const p of PROBLEMS) {
+      for (const ex of p.examples) {
+        const trace = buildTrace(p, ex);
+        trace.forEach((_, i) => {
+          const s = stepInfo(p, trace, i);
+          for (const v of [s.title.zh, s.title.en, s.tag.zh, s.tag.en]) {
+            expect(v.trim().length, `${p.id} step ${i}`).toBeGreaterThan(0);
+            expect(v, `${p.id} step ${i}`).not.toMatch(/undefined|NaN/);
+          }
+        });
+      }
+    }
+  });
 });

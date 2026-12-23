@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { buildTrace } from '../core/engine';
+import { buildTrace, stepInfo } from '../core/engine';
 import { TAP, type DragMove, type Problem } from '../core/types';
 import { ui, useLang } from '../i18n';
 import { CodePanel } from './CodePanel';
@@ -120,6 +120,18 @@ export function LearnMode({ problem, input, onFinished, onPractice }: Props) {
   };
 
   const finished = k >= last;
+  const infos = useMemo(() => trace.map((_, i) => stepInfo(problem, trace, i)), [problem, trace]);
+  const info = infos[Math.min(k, last)];
+  const timelineRef = useRef<HTMLOListElement>(null);
+
+  // keep the current step visible inside the timeline without scrolling the page
+  useEffect(() => {
+    const box = timelineRef.current;
+    const row = box?.children[k] as HTMLElement | undefined;
+    if (!box || !row) return;
+    if (row.offsetTop < box.scrollTop) box.scrollTop = row.offsetTop - 4;
+    else if (row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = row.offsetTop + row.offsetHeight - box.clientHeight + 4;
+  }, [k]);
 
   return (
     <div className="mode-grid">
@@ -134,9 +146,14 @@ export function LearnMode({ problem, input, onFinished, onPractice }: Props) {
         </DragContext.Provider>
         <div className={`caption${finished ? ' caption-done' : ''}`}>
           <div className="caption-step">
-            {t(ui.step)} {k} / {last}
+            <span>
+              {t(ui.step)} {k} / {last}
+            </span>
+            <span className={`step-tag tone-${info.tone}`}>{t(info.tag)}</span>
+            {finished && <span className="step-tag tone-done">{t(ui.resultTag)}</span>}
           </div>
-          <div>{t(step.note)}</div>
+          <div className="caption-title">{t(info.title)}</div>
+          {t(step.note).replace(/[。.!！\s]+$/, '') !== t(info.title) && <div>{t(step.note)}</div>}
           {finished && <div className="caption-result">✓ {t(problem.result(step.state))}</div>}
         </div>
         <div className="controls">
@@ -186,6 +203,20 @@ export function LearnMode({ problem, input, onFinished, onPractice }: Props) {
           </button>
         )}
         <p className="kbd-hint">{t(ui.keyboardLearn)}</p>
+        <section className="timeline-box" aria-label={t(ui.timeline)}>
+          <h3>{t(ui.timeline)}</h3>
+          <ol className="timeline" ref={timelineRef}>
+            {infos.map((s, i) => (
+              <li key={i}>
+                <button className={`tl-row${i === k ? ' on' : ''}${i < k ? ' past' : ''}`} onClick={() => go(i)} aria-current={i === k ? 'step' : undefined}>
+                  <span className="tl-num">{i}</span>
+                  <span className="tl-title">{t(s.title)}</span>
+                  <span className={`step-tag tone-${s.tone}`}>{t(s.tag)}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
       <CodePanel code={problem.code} line={step.line} />
     </div>
