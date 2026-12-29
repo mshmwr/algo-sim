@@ -201,7 +201,7 @@ export const reverseBits: Problem<RbI, RbS> = {
   examples: [{ n: 13 }, { n: 1 }, { n: 150 }],
   random: () => ({ n: randInt(1, 255) }),
   validate: (x) => (!isObj(x) || typeof x.n !== 'number' || !Number.isInteger(x.n) || x.n < 0 || x.n > 255 ? err('n 需要 0–255（8 位元）', 'n must be 0–255 (8 bits)') : null),
-  formatInput: (i) => `n = ${i.n}（8 位元：${bin(i.n, W8)}）`,
+  formatInput: (i) => `n = ${i.n}  (8-bit: ${bin(i.n, W8)})`,
   init: ({ n }) => ({ n, i: 0, res: 0 }),
   isDone: (st) => st.i >= W8,
   options: () => [{ id: 'place', label: L('第 i 位放到第 W − 1 − i 位', 'Put bit i at bit W − 1 − i') }],

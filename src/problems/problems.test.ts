@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { baseAction, buildTrace, dragIds, hintsFor, judge, judgeMove, MAX_STEPS, stepInfo } from '../core/engine';
 import { CATEGORIES } from '../core/categories';
 import { PROBLEMS } from './index';
+import { STATEMENTS } from './statements';
 import { TAP } from '../core/types';
 
 const RUNS = 300;
@@ -129,5 +130,18 @@ describe('walkthrough step titles', () => {
         });
       }
     }
+  });
+});
+
+describe('English statements', () => {
+  it('every problem has a full statement with constraints', () => {
+    for (const p of PROBLEMS) {
+      const st = STATEMENTS[p.id];
+      expect(st, p.id).toBeDefined();
+      expect(st.text.length, p.id).toBeGreaterThan(80);
+      expect(st.constraints.length, p.id).toBeGreaterThan(0);
+      expect((st.text.match(/`/g) ?? []).length % 2, `${p.id}: unbalanced backticks`).toBe(0);
+    }
+    expect(Object.keys(STATEMENTS).filter((id) => !PROBLEMS.some((p) => p.id === id))).toEqual([]);
   });
 });

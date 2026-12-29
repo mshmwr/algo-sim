@@ -9,6 +9,7 @@ import { AlgoInfo } from './AlgoInfo';
 import { InputBar } from './InputBar';
 import { LearnMode } from './LearnMode';
 import { PracticeMode } from './PracticeMode';
+import { ProblemStatement } from './ProblemStatement';
 
 interface Props {
   problem: Problem;
@@ -59,6 +60,7 @@ export function ProblemPage({ problem, mode, progress, markLearned, markSolved }
             {t(ui.openLeetCode)} ↗
           </a>
         </p>
+        <ProblemStatement problem={problem} />
         {insightVisible ? (
           <div className="insight">
             <b>{t(ui.insight)}{lang === 'zh' ? '：' : ': '}</b>
